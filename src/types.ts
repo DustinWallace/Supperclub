@@ -1,3 +1,5 @@
+import type { GroceryStoreId } from "./lib/groceryStores";
+
 export const MEAL_TYPES = ["Breakfast", "Lunch", "Dinner"] as const;
 export type MealType = (typeof MEAL_TYPES)[number];
 
@@ -37,6 +39,7 @@ export type AppState = {
   groceryHidden: Record<string, Record<string, true>>;
   foodLog: Record<string, Record<string, FoodLogItem>>;
   favorites: Record<string, true>;
+  groceryStore: GroceryStoreId;
 };
 
 export type Session = { email: string; userId: string };

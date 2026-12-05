@@ -55,6 +55,17 @@ describe("backup and restore", () => {
     });
   });
 
+  it("keeps the preferred grocery store through backup and restore", () => {
+    const state = emptyState();
+    state.groceryStore = "target";
+    expect(restoreBackup(backupPayload(state)).groceryStore).toBe("target");
+
+    const older = backupPayload(emptyState());
+    const { groceryStore, ...data } = older.data;
+    expect(groceryStore).toBe("walmart");
+    expect(restoreBackup({ ...older, data }).groceryStore).toBe("walmart");
+  });
+
   it("drops meals that point at unknown recipes and rejects other files", () => {
     const payload = backupPayload(emptyState());
     payload.data.meals["2026-11-30 Lunch"] = "not-a-recipe";
