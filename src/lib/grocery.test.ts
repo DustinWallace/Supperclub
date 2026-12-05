@@ -76,4 +76,23 @@ describe("grocery list", () => {
     expect(line.raw).toBe(true);
     expect(line.amount).toBe(3);
   });
+
+  it("combines andouille, seasoning, and the trinity across Cajun recipes", () => {
+    const beans = BUILTIN_BY_ID["red-beans-rice"];
+    const jambalaya = BUILTIN_BY_ID["cajun-jambalaya"];
+    const totals = groceryTotals([
+      { recipe: beans, servings: 2 },
+      { recipe: jambalaya, servings: 3 },
+    ]);
+    const label = (name: string) => {
+      const item = [...totals.values()].find((entry) => entry.name === name);
+      return quantityLabel(item?.amount ?? 0, item?.unit ?? "");
+    };
+
+    expect(label("andouille sausage")).toBe("10 oz");
+    expect(label("Cajun seasoning")).toBe("5 tsp");
+    expect(label("onion")).toBe("1.25");
+    expect(label("celery")).toBe("1.25 cups");
+    expect(label("bell peppers")).toBe("2 cups");
+  });
 });
