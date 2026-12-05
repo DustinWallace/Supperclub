@@ -25,7 +25,7 @@ The first week starts with a sample plan: chipotle-style chicken bowls for weekd
 npm test
 ```
 
-That checks the grocery math, the nutrition totals, the week templates, and backup files. It does not open a browser.
+That checks the grocery math, store search links, the nutrition totals, the week templates, and backup files. It does not open a browser.
 
 ```bash
 npx playwright install chromium
@@ -40,7 +40,7 @@ The second command installs a test browser once, then signs in and plans a meal 
 
 - **Meal Plan** is a Monday–Sunday grid. Click a slot to add, change, or remove a meal, and to log how much you ate. **Week templates** can save this week or apply “Five lunches, three dinners.” **Prep five lunches** fills Monday through Friday.
 - **Recipes** has 96 recipes with photos, search, a meal filter, and category chips. **Import from Pestle** reads a Pestle cookbook export (a JSON file, often named `.pestle`).
-- **Grocery List** adds up ingredients for the week, scaled to the servings you planned. Check an item off, mark **Have it** if it is already in the kitchen, or add something extra. **Find at Walmart** opens a Walmart search for that item.
+- **Grocery List** adds up ingredients for the week, scaled to the servings you planned. Check an item off, mark **Have it** if it is already in the kitchen, or add something extra. **Shop at** picks Walmart, Target, Kroger, Instacart, or Amazon Fresh. Walmart is the default. **Find at** opens that store’s search for the item. The choice is saved with the rest of your data, so a backup keeps it too.
 - **Nutrition** shows planned macros beside what you logged. **Log food** is for meals that are not in the plan, such as eating out.
 - **My Data** downloads your data as a JSON file and can restore that file later.
 

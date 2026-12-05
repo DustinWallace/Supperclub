@@ -1,6 +1,7 @@
 import { PERSONAL_PLAN } from "../data/catalog";
 import type { AppState } from "../types";
 import { addDays, slotKey, startOfWeek } from "./dates";
+import { DEFAULT_GROCERY_STORE, isGroceryStore } from "./groceryStores";
 
 export function emptyState(): AppState {
   return {
@@ -16,6 +17,7 @@ export function emptyState(): AppState {
     groceryHidden: {},
     foodLog: {},
     favorites: {},
+    groceryStore: DEFAULT_GROCERY_STORE,
   };
 }
 
@@ -47,6 +49,7 @@ export function normalizeState(input: Partial<AppState> | null | undefined): App
       : blank.groceryHidden,
     foodLog: isRecord(data.foodLog) ? (data.foodLog as AppState["foodLog"]) : blank.foodLog,
     favorites: isRecord(data.favorites) ? (data.favorites as AppState["favorites"]) : blank.favorites,
+    groceryStore: isGroceryStore(data.groceryStore) ? data.groceryStore : blank.groceryStore,
   };
 }
 

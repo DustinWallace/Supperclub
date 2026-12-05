@@ -29,6 +29,8 @@
 .slot-servings{padding:0 6px 5px;color:var(--muted);font-size:.72rem}
 label.check-line{display:flex;align-items:center;gap:8px;font-weight:400}
 .dialog-body form+form{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+.store-picker{display:flex;align-items:center;gap:8px;margin-left:auto;font-weight:700;font-size:.9rem}
+.store-picker select{min-height:40px}
 .grocery-actions{display:flex;align-items:center;justify-content:end;gap:5px;padding:5px 8px 5px 0}
 .grocery-actions .btn{min-height:32px;padding:4px 7px;font-size:.8rem}
 .grocery-actions .shop-link{margin:0}
@@ -62,6 +64,8 @@ label.check-line{display:flex;align-items:center;gap:8px;font-weight:400}
   body:has(.grocery) .page-head p,
   body:has(.grocery) .week-bar,
   body:has(.grocery) .tools,
+  body:has(.grocery) .store-picker,
+  body:has(.grocery) .shop-link,
   body:has(.grocery) .grocery-screen,
   body:has(.grocery) .empty-state,
   body:has(.grocery) .grocery details,

@@ -10,9 +10,9 @@ import {
   restoreGroceryItem,
   saveGroceryExtra,
   setGroceryChecked,
-  walmartSearchUrl,
 } from "../lib/grocery";
 import { formatGroceryShare, groupGroceryRows } from "../lib/groceryShare";
+import { GROCERY_STORES, grocerySearchUrl, groceryStoreName, isGroceryStore } from "../lib/groceryStores";
 import { weekMeals } from "../lib/plan";
 
 export function Grocery() {
@@ -22,6 +22,7 @@ export function Grocery() {
   const view = groceryView(state, week, meals);
   const groups = groupGroceryRows(view.rows);
   const checkedCount = view.rows.filter((row) => row.checked).length;
+  const storeName = groceryStoreName(state.groceryStore);
 
   async function shareList() {
     const text = formatGroceryShare(view.rows);
@@ -63,6 +64,23 @@ export function Grocery() {
           <button className="btn" type="button" onClick={() => window.print()}>
             Print
           </button>
+          <label className="store-picker">
+            Shop at
+            <select
+              value={state.groceryStore}
+              onChange={(event) => {
+                const groceryStore = event.target.value;
+                if (!isGroceryStore(groceryStore)) return;
+                update((current) => ({ ...current, groceryStore }));
+              }}
+            >
+              {GROCERY_STORES.map((store) => (
+                <option key={store.id} value={store.id}>
+                  {store.name}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
         {view.rows.length ? (
           <ul className="list grocery-screen">
@@ -82,12 +100,12 @@ export function Grocery() {
                 <div className="grocery-actions">
                   <a
                     className="shop-link"
-                    href={walmartSearchUrl(row.name)}
+                    href={grocerySearchUrl(state.groceryStore, row.name)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Search Walmart for ${row.name}`}
+                    aria-label={`Search ${storeName} for ${row.name}`}
                   >
-                    Find at Walmart
+                    Find at {storeName}
                   </a>
                   {row.extraId ? (
                     <button className="btn" type="button" onClick={() => setEditing({ id: row.extraId })}>

@@ -1,5 +1,6 @@
 import { BUILTIN_IDS } from "../data/catalog";
 import { MEAL_TYPES, type AppState, type Recipe } from "../types";
+import { isGroceryStore } from "./groceryStores";
 import { validPortion } from "./portions";
 import { normalizeState } from "./state";
 
@@ -143,5 +144,6 @@ export function restoreBackup(payload: unknown, builtinIds: Set<string> = BUILTI
     foodLog,
     favorites,
     templates,
+    ...(isGroceryStore(input.groceryStore) ? { groceryStore: input.groceryStore } : {}),
   });
 }
