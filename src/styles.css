@@ -53,6 +53,15 @@ label.check-line{display:flex;align-items:center;gap:8px;font-weight:400}
 .auth-error{color:var(--rust);font-weight:700;min-height:1.2em}
 .page-status{padding:64px 20px;text-align:center;color:var(--muted)}
 .week-group strong{white-space:nowrap}
+dialog.dialog-wide{width:min(92vw,720px)}
+.import-note{color:var(--muted);line-height:1.45}
+.ingredient-edit{display:grid;grid-template-columns:4.8rem 6.4rem minmax(0,1fr) auto;gap:6px;align-items:center}
+.ingredient-edit input,.ingredient-edit select{width:100%;min-width:0}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:0;padding:12px;display:grid;gap:8px}
+fieldset legend{font-weight:700;padding:0 4px}
+.step-box{width:100%;min-height:140px;resize:vertical}
+.import-actions{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:640px){.ingredient-edit{grid-template-columns:4.2rem 5.4rem minmax(0,1fr) auto}}
 
 .grocery-print{display:none}
 @media print{

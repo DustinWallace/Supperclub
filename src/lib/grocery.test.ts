@@ -58,6 +58,14 @@ describe("grocery list", () => {
     expect(quantityLabel(chicken.amount, chicken.unit ?? "")).toBe("0.5 lb");
   });
 
+  it("adds a link import with the same units as a built-in recipe", () => {
+    const linked = recipe(["1 cup milk", "2 tbsp milk"], { imported: true, fromLink: true, servings: 1 });
+    const totals = groceryTotals([{ recipe: linked, servings: 1 }]);
+    const milk = totals.get("milk|volume");
+    expect(milk?.raw).toBeFalsy();
+    expect(quantityLabel(milk?.amount ?? 0, milk?.unit ?? "")).toBe("1.125 cups");
+  });
+
   it("scales an imported recipe as a multiplier instead of mixing units", () => {
     const imported = recipe(["1 cup special sauce"], { imported: true, servings: 1 });
     const totals = groceryTotals([

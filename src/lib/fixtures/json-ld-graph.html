@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+  <head>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "Organization", "name": "Example Kitchen", "image": "https://example.com/logo.jpg" },
+          {
+            "@type": "Recipe",
+            "name": "Morning oats",
+            "recipeYield": ["2", "2 bowls"],
+            "totalTime": "PT15M",
+            "recipeCategory": ["Breakfast"],
+            "recipeIngredient": [
+              "1 and 1/4 cup rolled oats",
+              "300ml milk",
+              "100g berries"
+            ],
+            "recipeInstructions": [
+              { "@type": "HowToStep", "name": "Step 1", "text": "Warm the milk." },
+              { "@type": "HowToStep", "text": "Stir in the oats." }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body></body>
+</html>

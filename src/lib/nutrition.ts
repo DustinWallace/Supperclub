@@ -116,6 +116,7 @@ export function weekNutrition(state: AppState, weekStart: Date, recipes: Record<
 }
 
 export function cardCalories(recipe: Recipe): string {
+  if (recipe.fromLink) return "Nutrition not calculated yet";
   if (recipe.imported) {
     const calories = recipe.nutrition?.[0];
     return calories == null ? "Nutrition incomplete" : displayNutrition(calories, 0);
