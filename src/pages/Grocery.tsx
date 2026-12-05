@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Dialog } from "../components/Dialog";
 import { WeekBar } from "../components/WeekBar";
 import { useApp } from "../context/AppState";
+import { weekName } from "../lib/dates";
 import {
   groceryView,
   hideGroceryItem,
@@ -11,14 +12,38 @@ import {
   setGroceryChecked,
   walmartSearchUrl,
 } from "../lib/grocery";
+import { formatGroceryShare, groupGroceryRows } from "../lib/groceryShare";
 import { weekMeals } from "../lib/plan";
 
 export function Grocery() {
-  const { state, update, week, setWeek, byId } = useApp();
+  const { state, update, notify, week, setWeek, byId } = useApp();
   const [editing, setEditing] = useState<{ id?: string } | null>(null);
   const meals = weekMeals(state, week, byId);
   const view = groceryView(state, week, meals);
+  const groups = groupGroceryRows(view.rows);
   const checkedCount = view.rows.filter((row) => row.checked).length;
+
+  async function shareList() {
+    const text = formatGroceryShare(view.rows);
+    const payload = { title: "Grocery list", text };
+    if (typeof navigator.share === "function") {
+      try {
+        const allowed = typeof navigator.canShare !== "function" || navigator.canShare(payload);
+        if (allowed) {
+          await navigator.share(payload);
+          return;
+        }
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      notify("Copied to clipboard");
+    } catch {
+      notify("Could not copy the list");
+    }
+  }
 
   return (
     <>
@@ -32,9 +57,15 @@ export function Grocery() {
           <button className="btn primary" type="button" onClick={() => setEditing({})}>
             + Add item
           </button>
+          <button className="btn" type="button" onClick={() => void shareList()}>
+            Share
+          </button>
+          <button className="btn" type="button" onClick={() => window.print()}>
+            Print
+          </button>
         </div>
         {view.rows.length ? (
-          <ul className="list">
+          <ul className="list grocery-screen">
             {view.rows.map((row) => (
               <li key={row.key}>
                 <label>
@@ -102,6 +133,32 @@ export function Grocery() {
             </ul>
           </details>
         ) : null}
+        <div className="grocery-print">
+          <p>{weekName(week)}</p>
+          {groups.length ? (
+            groups.map((group) => (
+              <section key={group.aisle}>
+                <h2>{group.aisle}</h2>
+                <ul>
+                  {group.rows.map((row) => (
+                    <li key={row.key}>
+                      <input
+                        type="checkbox"
+                        checked={row.checked}
+                        onChange={() => undefined}
+                        tabIndex={-1}
+                      />
+                      <span>{row.name}</span>
+                      {row.quantity ? <small>{row.quantity}</small> : null}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))
+          ) : (
+            <p>Nothing to buy this week.</p>
+          )}
+        </div>
       </section>
       {editing ? (
         <GroceryItemDialog
