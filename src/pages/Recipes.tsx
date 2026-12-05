@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { MealFormDialog } from "../components/MealFormDialog";
 import { RecipeDialog } from "../components/RecipeDialog";
 import { RecipePhoto } from "../components/RecipePhoto";
@@ -10,6 +10,8 @@ import { BACKUP_LIMIT } from "../lib/backup";
 import { MEAL_TYPES, type Recipe } from "../types";
 import { Dialog } from "../components/Dialog";
 import { ImportLinkDialog } from "../components/ImportLinkDialog";
+import { forgetBookmark, loadBookmark } from "../lib/bookmarkImport";
+import type { ParsedRecipe } from "../lib/recipeImport";
 
 type Filter = { id: string; label: string; match: (recipe: Recipe) => boolean };
 
@@ -22,6 +24,20 @@ export function Recipes() {
   const [adding, setAdding] = useState<string | null>(null);
   const [importing, setImporting] = useState(false);
   const [linking, setLinking] = useState(false);
+  const [bookmarkRecipe, setBookmarkRecipe] = useState<ParsedRecipe | null>(null);
+
+  useEffect(() => {
+    const recipe = loadBookmark(window.sessionStorage);
+    if (!recipe) return;
+    setBookmarkRecipe(recipe);
+    setLinking(true);
+  }, []);
+
+  function closeImport() {
+    setLinking(false);
+    setBookmarkRecipe(null);
+    forgetBookmark(window.sessionStorage);
+  }
 
   const filters: Filter[] = useMemo(
     () => [
@@ -125,11 +141,12 @@ export function Recipes() {
       {adding ? <MealFormDialog recipeId={adding} onClose={() => setAdding(null)} /> : null}
       {linking ? (
         <ImportLinkDialog
-          onClose={() => setLinking(false)}
+          initial={bookmarkRecipe}
+          onClose={closeImport}
           onSaved={(id) => {
+            closeImport();
             setCategoryId("link");
             setOpenId(id);
-            setLinking(false);
           }}
         />
       ) : null}
