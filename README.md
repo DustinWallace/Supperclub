@@ -59,7 +59,7 @@ The folders are small on purpose.
 Supabase gives each person a login and a private row in a database. Do this once:
 
 1. Create a free project at https://supabase.com/dashboard.
-2. In the project, open **SQL Editor**, click **New query**, and paste the whole file `supabase/migrations/20251205000000_user_state.sql`. Run it. That creates a `user_state` table. Row level security is on, so a signed-in person can only read and write their own row.
+2. In the project, open **SQL Editor**, click **New query**, and paste each file in `supabase/migrations`, oldest first. Run each one once. The first file creates a `user_state` table. Row level security is on, so a signed-in person can only read and write their own row. The household file adds shared plans. It does not change rows that are already in `user_state`. If you skip it, the site still works and each person keeps a private plan.
 3. Open **Authentication**, then **Providers**, and make sure **Email** is on. Open **Authentication** → **Sign In / Providers** → **Email** (or **Authentication** → **Providers** → **Email**) and turn **Confirm email** off while you are learning. If it stays on, Supabase will not sign someone in until they click a link in their inbox.
 4. Open **Project Settings** → **API**. Copy the project URL and the `anon` public key. The anon key is safe to put in the website. Do not copy the `service_role` key. That one bypasses the security rules.
 5. In this folder, copy the example environment file and fill in those two values:
@@ -88,6 +88,20 @@ The site is static files. Vercel builds them and hosts them. This does not requi
 5. Deploy. Open the URL Vercel gives you and create an account.
 
 Leave the Supabase variables unset on a deploy and the site still runs. Accounts then stay in that browser only.
+
+## Households
+
+Two people can share one weekly meal plan, the grocery list (checked items, things you already have, and extras), and imported recipes. Nutrition logs, the preferred store, favorites, templates, and the account stay private.
+
+On **My Data**, create a household and make an invite link. Email invites are not built yet. The link fits one household, lasts 7 days, and the owner can revoke it. Anyone with the link can join until then.
+
+Edits show up for the other person within a few seconds. If you both change the same meal slot, the later save wins. Other slots are kept.
+
+Leave, or be removed, and you keep a copy of the shared plan as your own. Your nutrition log stays yours. If the owner leaves while other people are still members, the person who joined first becomes the owner. If the owner is the last person, the household is deleted.
+
+Set `VITE_HOUSEHOLD_PLANS=false` in `.env` to hide households. The flag is on when that line is missing, so it can be turned off later if sharing becomes a paid feature.
+
+A person who is not in a household still uses one private `user_state` row, the same as before.
 
 ## Pestle import
 

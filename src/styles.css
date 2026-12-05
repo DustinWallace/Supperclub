@@ -101,3 +101,8 @@ fieldset legend{font-weight:700;padding:0 4px}
 .slot-move{margin:0 6px 6px;width:calc(100% - 12px);font-size:.72rem;padding:3px 4px;min-height:32px;touch-action:manipulation;cursor:pointer}
 .calendar td.drop-over .slot{border-color:var(--rust);background:#fff5ed}
 .drag-ghost{position:fixed;z-index:3;pointer-events:none;transform:translate(-50%,-120%);background:var(--card);border:1px solid var(--rust);border-radius:8px;padding:8px 10px;font-weight:700;font-size:.85rem;box-shadow:0 8px 24px #24130f33;max-width:220px}
+.household-panel{margin-bottom:14px}
+.household-panel form,.household-panel label{display:grid;gap:6px;margin-top:12px;font-weight:700}
+.household-panel input{font-weight:400;width:100%;max-width:100%}
+.household-members{list-style:none;padding:0;margin:12px 0 0}
+.household-members li{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}
