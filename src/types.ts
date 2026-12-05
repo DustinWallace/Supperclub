@@ -1,3 +1,4 @@
+import type { HouseholdApi } from "./lib/householdApi";
 import type { GroceryStoreId } from "./lib/groceryStores";
 
 export const MEAL_TYPES = ["Breakfast", "Lunch", "Dinner"] as const;
@@ -55,4 +56,6 @@ export type DataStore = {
   currentSession(): Promise<Session | null>;
   load(session: Session): Promise<LoadedState>;
   save(session: Session, state: AppState): Promise<string>;
+  // Null when household sharing is turned off, or when this browser has no Supabase account.
+  household: HouseholdApi | null;
 };

@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { HouseholdPanel } from "../components/HouseholdPanel";
 import { useApp } from "../context/AppState";
 import { BACKUP_LIMIT, backupPayload, restoreBackup } from "../lib/backup";
 import { dateKey } from "../lib/dates";
@@ -52,6 +53,7 @@ export function MyData() {
         <h1>My data</h1>
         <p>Keep a copy of your plans, favorites, grocery items, nutrition logs, and Pestle recipes.</p>
       </div>
+      <HouseholdPanel />
       <div className="nutrition-week">
         <section className="nutrition-panel">
           <h2>Your account</h2>

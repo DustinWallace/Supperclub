@@ -1,4 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { householdPlansEnabled } from "./flags";
+import { createHouseholdApi } from "./householdApi";
 import type { AppState, DataStore, Session } from "../types";
 
 const ACCOUNTS_KEY = "supperclub.accounts.v1";
@@ -19,9 +21,15 @@ function config() {
   return { url, anonKey };
 }
 
+// One client per page. React's development mode mounts the app twice, and two
+// Supabase clients would fight over the same login.
+let singleton: DataStore | null = null;
+
 export function createStore(): DataStore {
+  if (singleton) return singleton;
   const settings = config();
-  return settings ? supabaseStore(createClient(settings.url, settings.anonKey)) : localStore();
+  singleton = settings ? supabaseStore(createClient(settings.url, settings.anonKey)) : localStore();
+  return singleton;
 }
 
 function cleanEmail(email: string): string {
@@ -108,6 +116,7 @@ function localStore(): DataStore {
       writeAccounts(accounts);
       return savedAt;
     },
+    household: null,
   };
 }
 
@@ -174,5 +183,6 @@ function supabaseStore(client: SupabaseClient): DataStore {
       if (error) throw new Error(error.message);
       return savedAt;
     },
+    household: householdPlansEnabled() ? createHouseholdApi(client) : null,
   };
 }

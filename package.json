@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && node scripts/bundle-api.js && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:rls": "node scripts/test-household-rls.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {
