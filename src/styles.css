@@ -29,6 +29,8 @@
 .slot-servings{padding:0 6px 5px;color:var(--muted);font-size:.72rem}
 label.check-line{display:flex;align-items:center;gap:8px;font-weight:400}
 .dialog-body form+form{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+.store-picker{display:flex;align-items:center;gap:8px;margin-left:auto;font-weight:700;font-size:.9rem}
+.store-picker select{min-height:40px}
 .grocery-actions{display:flex;align-items:center;justify-content:end;gap:5px;padding:5px 8px 5px 0}
 .grocery-actions .btn{min-height:32px;padding:4px 7px;font-size:.8rem}
 .grocery-actions .shop-link{margin:0}
@@ -60,3 +62,42 @@ fieldset legend{font-weight:700;padding:0 4px}
 .step-box{width:100%;min-height:140px;resize:vertical}
 .import-actions{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:640px){.ingredient-edit{grid-template-columns:4.2rem 5.4rem minmax(0,1fr) auto}}
+
+.grocery-print{display:none}
+@media print{
+  @page{margin:.5in}
+  html:has(.grocery),
+  body:has(.grocery){background:#fff;color:#000;font-size:11pt}
+  body:has(.grocery) .top,
+  body:has(.grocery) #notice,
+  body:has(.grocery) .page-head p,
+  body:has(.grocery) .week-bar,
+  body:has(.grocery) .tools,
+  body:has(.grocery) .store-picker,
+  body:has(.grocery) .shop-link,
+  body:has(.grocery) .grocery-screen,
+  body:has(.grocery) .empty-state,
+  body:has(.grocery) .grocery details,
+  body:has(.grocery) dialog{display:none !important}
+  body:has(.grocery) main{max-width:none;padding:0}
+  body:has(.grocery) .page-head{margin:0 0 8pt}
+  body:has(.grocery) .page-head h1{font-size:20pt;line-height:1.1;letter-spacing:0}
+  body:has(.grocery) .grocery{max-width:none}
+  body:has(.grocery) .grocery-print{display:block}
+  .grocery-print > p{margin:0 0 8pt;font-size:11pt}
+  .grocery-print h2{font-family:Georgia,'Times New Roman',serif;font-size:13pt;font-weight:normal;margin:9pt 0 2pt;break-after:avoid}
+  .grocery-print ul{list-style:none;margin:0;padding:0}
+  .grocery-print li{display:flex;align-items:baseline;gap:8pt;padding:1pt 0;break-inside:avoid}
+  .grocery-print input{width:12pt;height:12pt;accent-color:#314a37}
+  .grocery-print small{margin-left:auto}
+  .grocery-print input:checked+span{text-decoration:line-through}
+}
+.calendar td{height:auto}
+.slot:not(.empty){touch-action:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;cursor:grab}
+.slot.is-source{opacity:.45}
+.slot-open{display:flex;flex-direction:column;width:100%;flex:1;border:0;background:transparent;color:inherit;text-align:left;padding:0;min-height:0}
+.slot-open:hover{background:transparent}
+.slot img{-webkit-user-drag:none}
+.slot-move{margin:0 6px 6px;width:calc(100% - 12px);font-size:.72rem;padding:3px 4px;min-height:32px;touch-action:manipulation;cursor:pointer}
+.calendar td.drop-over .slot{border-color:var(--rust);background:#fff5ed}
+.drag-ghost{position:fixed;z-index:3;pointer-events:none;transform:translate(-50%,-120%);background:var(--card);border:1px solid var(--rust);border-radius:8px;padding:8px 10px;font-weight:700;font-size:.85rem;box-shadow:0 8px 24px #24130f33;max-width:220px}

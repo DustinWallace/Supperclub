@@ -116,10 +116,6 @@ export function groceryView(state: AppState, weekStart: Date, meals: { recipe: R
   return { weekKey, rows, hiddenItems };
 }
 
-export function walmartSearchUrl(name: string): string {
-  return `https://www.walmart.com/search?${new URLSearchParams({ q: name })}`;
-}
-
 export function setGroceryChecked(state: AppState, weekKey: string, key: string, value: boolean): AppState {
   return {
     ...state,
