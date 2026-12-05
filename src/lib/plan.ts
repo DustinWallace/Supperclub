@@ -43,6 +43,30 @@ export function deleteFoodLog(state: AppState, day: string, id: string): AppStat
   return { ...state, foodLog: { ...state.foodLog, [day]: entries } };
 }
 
+function swapKey<T>(record: Record<string, T>, from: string, to: string): Record<string, T> {
+  const next = { ...record };
+  const hasFrom = from in record;
+  const hasTo = to in record;
+  if (hasFrom) next[to] = record[from];
+  else delete next[to];
+  if (hasTo) next[from] = record[to];
+  else delete next[from];
+  return next;
+}
+
+// Move a meal onto another day and slot. An empty slot receives it.
+// A filled slot swaps. Servings and "already eaten" travel with the meal.
+export function moveMeal(state: AppState, fromKey: string, toKey: string): AppState {
+  if (fromKey === toKey || !(fromKey in state.meals)) return state;
+  return {
+    ...state,
+    meals: swapKey(state.meals, fromKey, toKey),
+    portions: swapKey(state.portions, fromKey, toKey),
+    eaten: swapKey(state.eaten, fromKey, toKey),
+    eatenPortions: swapKey(state.eatenPortions, fromKey, toKey),
+  };
+}
+
 export function setMeal(
   state: AppState,
   key: string,
