@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Bookmark } from "../pages/Bookmark";
 import { Grocery } from "../pages/Grocery";
 import { MealPlan } from "../pages/MealPlan";
 import { MyData } from "../pages/MyData";
@@ -14,10 +15,12 @@ const links = [
   ["data", "My Data", "#data"],
 ] as const;
 
-type Route = (typeof links)[number][0];
+type Route = (typeof links)[number][0] | "bookmark";
 
 function currentRoute(): Route {
   const name = location.hash.slice(1);
+  if (name === "bookmark") return "bookmark";
+  if (name.startsWith("save=")) return "recipes";
   return links.some((link) => link[0] === name) ? (name as Route) : "planner";
 }
 
@@ -45,7 +48,9 @@ export function Shell() {
         </div>
       </header>
       <main id="main">
-        {route === "recipes" ? (
+        {route === "bookmark" ? (
+          <Bookmark />
+        ) : route === "recipes" ? (
           <Recipes />
         ) : route === "groceries" ? (
           <Grocery />

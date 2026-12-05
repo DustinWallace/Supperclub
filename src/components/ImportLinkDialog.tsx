@@ -21,13 +21,21 @@ type Draft = {
 
 const emptyRow = (): IngredientRow => ({ quantity: "1", unit: "", name: "" });
 
-export function ImportLinkDialog({ onClose, onSaved }: { onClose: () => void; onSaved: (id: string) => void }) {
+export function ImportLinkDialog({
+  onClose,
+  onSaved,
+  initial = null,
+}: {
+  onClose: () => void;
+  onSaved: (id: string) => void;
+  initial?: ParsedRecipe | null;
+}) {
   const { byId, update } = useApp();
   const [url, setUrl] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [manualSource, setManualSource] = useState("");
-  const [draft, setDraft] = useState<Draft | null>(null);
+  const [draft, setDraft] = useState<Draft | null>(initial ? draftFrom(initial) : null);
 
   async function onFetch(event: FormEvent) {
     event.preventDefault();
@@ -244,6 +252,10 @@ export function ImportLinkDialog({ onClose, onSaved }: { onClose: () => void; on
           <p>
             Paste a link to a recipe. Supperclub reads the page and shows it here so you can edit it before saving. The
             picture stays a placeholder.
+          </p>
+          <p>
+            Some sites block this fetch. <a href="#bookmark">Get the Save to Supperclub button</a> and save the recipe
+            from the page itself.
           </p>
           <form onSubmit={onFetch}>
             <label>

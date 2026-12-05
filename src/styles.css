@@ -61,6 +61,12 @@ fieldset{border:1px solid var(--line);border-radius:10px;margin:0;padding:12px;d
 fieldset legend{font-weight:700;padding:0 4px}
 .step-box{width:100%;min-height:140px;resize:vertical}
 .import-actions{display:flex;flex-wrap:wrap;gap:8px}
+.bookmark-page{max-width:680px}
+.bookmark-page p,.bookmark-page li{margin-top:12px;line-height:1.5}
+.bookmark-page ol{margin:8px 0 0;padding-left:1.2rem}
+.bookmark-page h2{font-size:2rem;margin-top:28px}
+.bookmark-drag{display:inline-block}
+.bookmark-code{width:100%;min-height:11rem;margin-top:12px;font-family:ui-monospace,monospace;font-size:.78rem;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:640px){.ingredient-edit{grid-template-columns:4.2rem 5.4rem minmax(0,1fr) auto}}
 
 .grocery-print{display:none}

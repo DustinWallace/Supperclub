@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Shell } from "./components/Shell";
 import { AppStateProvider } from "./context/AppState";
+import { captureBookmark } from "./lib/bookmarkImport";
 import { createStore } from "./lib/store";
 import { Login } from "./pages/Login";
 import type { Session } from "./types";
@@ -10,6 +11,8 @@ export function App() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
 
   useEffect(() => {
+    const next = captureBookmark(window.location.href, window.sessionStorage);
+    if (next) window.history.replaceState(null, "", next);
     let cancel = false;
     store.currentSession().then((current) => {
       if (!cancel) setSession(current);

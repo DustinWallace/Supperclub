@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>CSP Soup</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'none'; connect-src 'none'; img-src 'none'; style-src 'none'"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Recipe",
+        "name": "CSP Soup",
+        "image": "https://evil.example/soup.jpg",
+        "recipeYield": "4",
+        "totalTime": "PT25M",
+        "recipeIngredient": ["1 cup onions", "2 tbsp butter"],
+        "recipeInstructions": ["Cook the onions.", "Stir in the butter."]
+      }
+    </script>
+  </head>
+  <body>
+    <h1>CSP Soup</h1>
+    <p>The picture lives at https://evil.example/soup.jpg and must not be copied.</p>
+  </body>
+</html>
