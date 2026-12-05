@@ -11,6 +11,7 @@ export type Recipe = {
   servings?: number | null;
   chillOvernight?: boolean;
   imported?: boolean;
+  fromLink?: boolean;
   photo?: string;
   categories?: string[];
   nutrition?: (number | null)[];

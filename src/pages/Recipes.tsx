@@ -9,6 +9,7 @@ import { pestleRecipes } from "../lib/pestle";
 import { BACKUP_LIMIT } from "../lib/backup";
 import { MEAL_TYPES, type Recipe } from "../types";
 import { Dialog } from "../components/Dialog";
+import { ImportLinkDialog } from "../components/ImportLinkDialog";
 
 type Filter = { id: string; label: string; match: (recipe: Recipe) => boolean };
 
@@ -20,6 +21,7 @@ export function Recipes() {
   const [openId, setOpenId] = useState<string | null>(null);
   const [adding, setAdding] = useState<string | null>(null);
   const [importing, setImporting] = useState(false);
+  const [linking, setLinking] = useState(false);
 
   const filters: Filter[] = useMemo(
     () => [
@@ -29,7 +31,8 @@ export function Recipes() {
         label: category.label,
         match: (recipe: Recipe) => category.ids.has(recipe.id),
       })),
-      { id: "pestle", label: "My Pestle Recipes", match: (recipe) => Boolean(state.importedRecipes[recipe.id]) },
+      { id: "pestle", label: "My Pestle Recipes", match: (recipe) => Boolean(state.importedRecipes[recipe.id] && !recipe.fromLink) },
+      { id: "link", label: "From a link", match: (recipe) => recipe.fromLink === true },
     ],
     [state.favorites, state.importedRecipes],
   );
@@ -50,6 +53,9 @@ export function Recipes() {
         <p>{recipes.length} recipes</p>
       </div>
       <div className="filters">
+        <button className="btn" type="button" onClick={() => setLinking(true)}>
+          Import from a link
+        </button>
         <button className="btn" type="button" onClick={() => setImporting(true)}>
           Import from Pestle
         </button>
@@ -117,6 +123,16 @@ export function Recipes() {
         />
       ) : null}
       {adding ? <MealFormDialog recipeId={adding} onClose={() => setAdding(null)} /> : null}
+      {linking ? (
+        <ImportLinkDialog
+          onClose={() => setLinking(false)}
+          onSaved={(id) => {
+            setCategoryId("link");
+            setOpenId(id);
+            setLinking(false);
+          }}
+        />
+      ) : null}
       {importing ? (
         <ImportDialog
           onClose={() => setImporting(false)}

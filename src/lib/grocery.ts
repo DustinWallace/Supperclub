@@ -49,7 +49,7 @@ export function groceryTotals(meals: { recipe: Recipe; servings: number }[]): Ma
   for (const { recipe, servings } of meals) {
     const scale = servings / recipeYield(recipe);
     for (const ingredient of recipe.ingredients) {
-      if (recipe.imported) {
+      if (recipe.imported && !recipe.fromLink) {
         const key = `pestle|${ingredient.toLowerCase()}`;
         const existing = quantities.get(key);
         quantities.set(key, { name: ingredient, amount: (existing?.amount || 0) + scale, raw: true });

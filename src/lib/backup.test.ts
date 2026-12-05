@@ -36,6 +36,24 @@ describe("backup and restore", () => {
     state.foodLog["2026-11-30"] = { abc: { name: "Taco", values: [100, 10, 10, 5, 1, 200] } };
     state.templates["week-1"] = { name: "Sample", meals: [{ index: 1, id: "chicken-bowl", servings: 1 }] };
     state.groceryExtras["2026-11-30"] = { paper: { name: "Paper towels", quantity: "1 pack" } };
+    const linked = {
+      id: "link-tomato-soup-abc123",
+      name: "Tomato soup",
+      type: "Dinner" as const,
+      minutes: 40,
+      servings: 4,
+      ingredients: ["1 tbsp olive oil", "1 can crushed tomatoes"],
+      steps: ["Simmer."],
+      imported: true as const,
+      fromLink: true as const,
+      photo: "",
+      categories: [] as string[],
+      nutrition: [null, null, null, null, null, null],
+      source: "https://example.com/soup",
+      description: "",
+      servingSize: "",
+    };
+    state.importedRecipes[linked.id] = linked;
 
     const restored = restoreBackup(backupPayload(state));
     expect(restored.meals).toEqual(state.meals);
@@ -52,6 +70,13 @@ describe("backup and restore", () => {
       minutes: 75,
       photo: "https://example.com/soup.jpg",
       nutrition: [100, 5, 10, 2, 1, 1000],
+    });
+    expect(restored.importedRecipes[linked.id]).toMatchObject({
+      name: "Tomato soup",
+      fromLink: true,
+      source: "https://example.com/soup",
+      photo: "",
+      nutrition: [null, null, null, null, null, null],
     });
   });
 

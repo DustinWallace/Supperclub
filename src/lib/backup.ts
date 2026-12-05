@@ -35,8 +35,11 @@ function entries(value: unknown): [string, unknown][] {
 function keepImported(value: unknown): Record<string, Recipe> {
   const imported: Record<string, Recipe> = {};
   for (const [id, recipe] of entries(value)) {
-    if (!validRecipeId(id) || !id.startsWith("pestle-") || !isRecord(recipe)) continue;
+    if (!validRecipeId(id) || !isRecord(recipe)) continue;
+    const fromLink = id.startsWith("link-");
+    if (!id.startsWith("pestle-") && !fromLink) continue;
     if (recipe.id !== id || recipe.imported !== true) continue;
+    if (fromLink && recipe.fromLink !== true) continue;
     if (!validText(recipe.name, 500) || !textList(recipe.ingredients, 1500) || !textList(recipe.steps, 20000)) continue;
     if (!textList(recipe.categories, 2000) || !MEAL_TYPES.includes(recipe.type as (typeof MEAL_TYPES)[number])) continue;
     const servings = recipe.servings;

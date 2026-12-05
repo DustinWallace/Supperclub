@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { LEGACY_RECIPES, RECIPES } from "../data/catalog";
 import { emptyState } from "./state";
 import { setMeal, logMeal } from "./plan";
-import { displayNutrition, nutritionForIngredient, nutritionForRecipe, weekNutrition } from "./nutrition";
+import { cardCalories, displayNutrition, nutritionForIngredient, nutritionForRecipe, weekNutrition } from "./nutrition";
 import { slotKey } from "./dates";
 import type { Recipe } from "../types";
 
@@ -61,6 +61,17 @@ describe("nutrition", () => {
     expect(report.planned[0]).toBeCloseTo(371.5);
     expect(report.logged[0]).toBe(0);
     expect(report.logCount).toBe(0);
+  });
+
+  it("leaves link imports unmarked until nutrition is calculated", () => {
+    expect(
+      cardCalories({
+        ...oats,
+        fromLink: true,
+        imported: true,
+        nutrition: [null, null, null, null, null, null],
+      }),
+    ).toBe("Nutrition not calculated yet");
   });
 
   it("has an estimate for every built-in ingredient", () => {

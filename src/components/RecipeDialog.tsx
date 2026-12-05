@@ -1,14 +1,16 @@
 import { useApp } from "../context/AppState";
 import { addDays, slotKey } from "../lib/dates";
-import { scaledIngredient } from "../lib/grocery";
+import { quantityLabel, scaledIngredient } from "../lib/grocery";
 import {
   displayNutrition,
+  measureIngredient,
   NUTRIENTS,
   NUTRITION_NOTE,
   nutritionForIngredient,
   recipeNutritionAt,
   recipeTime,
 } from "../lib/nutrition";
+import { recipePageUrl } from "../lib/pageUrl";
 import { setMeal, toggleFavorite } from "../lib/plan";
 import { plannedServings, recipeYield, servingLabel } from "../lib/portions";
 import { httpsUrl } from "../lib/pestle";
@@ -42,7 +44,7 @@ export function RecipeDialog({
   const perServing = recipeNutritionAt(recipe, 1);
   const scale = servings / recipeYield(recipe);
   const favorite = Boolean(state.favorites[recipe.id]);
-  const source = httpsUrl(recipe.source ?? "");
+  const source = recipe.fromLink ? recipePageUrl(recipe.source ?? "") : httpsUrl(recipe.source ?? "");
 
   return (
     <Dialog title={recipe.name} onClose={onClose}>
@@ -80,7 +82,26 @@ export function RecipeDialog({
           {favorite ? "Remove favorite" : "Save favorite"}
         </button>
       </div>
-      {recipe.imported ? (
+      {recipe.fromLink ? (
+        <>
+          <p className="import-note">
+            Nutrition isn't calculated yet. Calories and the other macros are blank on purpose, until a later update fills them in.
+          </p>
+          <strong>Ingredients</strong>
+          <ul>
+            {recipe.ingredients.map((line) => (
+              <li key={line}>{showIngredient(line, scale)}</li>
+            ))}
+          </ul>
+          {source ? (
+            <p>
+              <a className="btn" href={source} target="_blank" rel="noopener noreferrer">
+                Source
+              </a>
+            </p>
+          ) : null}
+        </>
+      ) : recipe.imported ? (
         <>
           {recipe.description ? <p>{recipe.description}</p> : null}
           <strong>
@@ -147,6 +168,15 @@ export function RecipeDialog({
       </ol>
     </Dialog>
   );
+}
+
+function showIngredient(line: string, scale: number): string {
+  try {
+    const { amount, unit, name } = measureIngredient(line);
+    return `${quantityLabel(amount * scale, unit)} ${name}`.trim();
+  } catch {
+    return line;
+  }
 }
 
 function ingredientCells(ingredient: string, scale: number): (string | null)[] {

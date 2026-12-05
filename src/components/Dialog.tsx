@@ -1,6 +1,16 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
-export function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+export function Dialog({
+  title,
+  onClose,
+  children,
+  wide = false,
+}: {
+  title: string;
+  onClose: () => void;
+  children: ReactNode;
+  wide?: boolean;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -18,7 +28,7 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
   }, []);
 
   return (
-    <dialog ref={ref} aria-labelledby="dialog-title">
+    <dialog ref={ref} className={wide ? "dialog-wide" : undefined} aria-labelledby="dialog-title">
       <div className="dialog-head">
         <h3 id="dialog-title">{title}</h3>
         <button className="btn icon" type="button" aria-label="Close" onClick={onClose}>
