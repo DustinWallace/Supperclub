@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { LEGACY_RECIPES, RECIPES } from "../data/catalog";
+import { CATEGORY_FILTERS, LEGACY_RECIPES, RECIPES } from "../data/catalog";
 import { emptyState } from "./state";
 import { setMeal, logMeal } from "./plan";
 import { cardCalories, displayNutrition, nutritionForIngredient, nutritionForRecipe, weekNutrition } from "./nutrition";
 import { slotKey } from "./dates";
-import type { Recipe } from "../types";
+import { MEAL_TYPES, type Recipe } from "../types";
 
 const oats: Recipe = {
   id: "oats-test",
@@ -79,6 +79,72 @@ describe("nutrition", () => {
       for (const ingredient of recipe.ingredients) {
         expect(() => nutritionForIngredient(ingredient), `${recipe.id}: ${ingredient}`).not.toThrow();
       }
+    }
+  });
+});
+
+const CAJUN_RECIPES: Record<string, { type: Recipe["type"]; categories: string[]; nutrition: number[] }> = {
+  "red-beans-rice": { type: "Dinner", categories: ["Meal Prep"], nutrition: [626.35, 23.515, 82.07, 22.705, 9.96, 1582.7] },
+  "crock-cajun-gumbo": {
+    type: "Dinner",
+    categories: ["Crock-Pot", "Meal Prep"],
+    nutrition: [662.85, 36.9, 64.525, 28.535, 5.055, 1594.7],
+  },
+  "cajun-jambalaya": { type: "Dinner", categories: ["Meal Prep"], nutrition: [601.4, 30.425, 59.905, 26.835, 5.675, 1490.2] },
+  "shrimp-etouffee": { type: "Dinner", categories: ["Gourmet"], nutrition: [504.15, 37.01, 59.21, 13.14, 2.855, 1077.2] },
+  "blackened-catfish": {
+    type: "Dinner",
+    categories: ["Quick & Easy", "Blackstone & Air Fryer"],
+    nutrition: [488, 26.3, 40.5, 24.8, 4.65, 945],
+  },
+  "cajun-shrimp-pasta": {
+    type: "Dinner",
+    categories: ["Quick & Easy", "Pasta Night"],
+    nutrition: [799.3, 46.8, 73.2125, 35.925, 5.465, 1424.55],
+  },
+  "andouille-dirty-rice": {
+    type: "Lunch",
+    categories: ["Quick & Easy", "Meal Prep"],
+    nutrition: [556.45, 24.05, 52.34, 26.91, 2.495, 1310.7],
+  },
+  "cajun-shrimp-grits": { type: "Dinner", categories: ["Quick & Easy"], nutrition: [613.75, 39.6075, 42.925, 31.6575, 2.895, 1543.3] },
+  "smothered-cajun-chicken": { type: "Dinner", categories: ["Meal Prep"], nutrition: [613.15, 34.785, 61.01, 25.64, 3.405, 1239.2] },
+  "andouille-potato-hash": {
+    type: "Breakfast",
+    categories: ["Blackstone & Air Fryer"],
+    nutrition: [628.7, 25.15, 48.34, 37.75, 6.675, 1090.75],
+  },
+};
+
+describe("cajun recipes", () => {
+  it("keeps the existing category chips and loads each new recipe", () => {
+    expect(CATEGORY_FILTERS.map((category) => category.label)).toEqual([
+      "Crock-Pot",
+      "Quick & Easy",
+      "Gourmet",
+      "Meal Prep",
+      "Overnight Oats",
+      "Pasta Night",
+      "Taco & Burrito Night",
+      "Blackstone & Air Fryer",
+    ]);
+    expect(RECIPES).toHaveLength(106);
+
+    for (const [id, spec] of Object.entries(CAJUN_RECIPES)) {
+      const recipe = RECIPES.find((item) => item.id === id);
+      expect(recipe, id).toBeTruthy();
+      expect(MEAL_TYPES).toContain(recipe?.type);
+      expect(recipe?.type).toBe(spec.type);
+      expect(recipe?.servings).toBe(1);
+      const labels = CATEGORY_FILTERS.filter((category) => category.ids.has(id)).map((category) => category.label);
+      expect(labels).toEqual(spec.categories);
+
+      const perServing = nutritionForRecipe(recipe!).map((value) => value / (recipe?.servings || 1));
+      spec.nutrition.forEach((value, index) => {
+        expect(perServing[index], `${id} nutrient ${index}`).toBeCloseTo(value, 2);
+      });
+      expect(perServing[0]).toBeGreaterThan(400);
+      expect(perServing[1]).toBeGreaterThan(15);
     }
   });
 });
