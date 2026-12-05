@@ -8,6 +8,7 @@ export function RecipePhoto({ recipe, eager = false }: { recipe: Recipe; eager?:
     <img
       src={src}
       alt=""
+      draggable={false}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
       referrerPolicy="no-referrer"
